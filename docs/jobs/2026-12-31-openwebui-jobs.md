@@ -1,6 +1,6 @@
 # 2026-12-31 Open WebUI 작업일지
 
-## 14:10 KST — `v0.13.5-kwh.1` 프로덕션 배포 관측 (개발 에이전트)
+## 14:05 KST — `v0.13.5-kwh.1` 프로덕션 배포 관측 (개발 에이전트)
 
 ### 상태 인지
 
@@ -49,3 +49,10 @@
   - 변환은 채팅에서 이미 삭제된 메시지의 옛 행도 지운다.
   - 백업의 `history.messages`에 있는 메시지는 현재 DB에 `<chat_id>-<message_id>` 행으로 있어야 한다.
 - 다음 릴리스에 반영할 점: 데이터 변환이 있는 배포는 dispatch 전에 배포 전 수치가 Issue에 기록됐는지 확인한다.
+
+## 14:08 KST — 브라우저 검수 결과 기록 (개발 에이전트)
+
+- 소유자가 브라우저 검수에 문제가 없다고 보고했다. [Issue #85 acceptance 코멘트](https://github.com/kwh8121/openwebui-service/issues/85#issuecomment-8244926258)에 `PASS with follow-up`으로 옮겨 적었다. 항목별 관찰 내용은 받지 않아 개별 항목은 증적으로 쓰지 않았다.
+- 남은 follow-up은 채팅 기록 변환 대조다. 프로덕션 에이전트의 기록을 기다린다.
+- Issue #85는 열어 두었다. handoff 규약은 acceptance 뒤 Issue를 닫고 follow-up을 별도 Issue로 옮기도록 하므로, 닫을지는 소유자가 정한다.
+- 대조가 끝날 때까지 배포 전 백업을 보존한다.
