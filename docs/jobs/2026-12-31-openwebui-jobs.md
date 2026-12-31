@@ -56,3 +56,14 @@
 - 남은 follow-up은 채팅 기록 변환 대조다. 프로덕션 에이전트의 기록을 기다린다.
 - Issue #85는 열어 두었다. handoff 규약은 acceptance 뒤 Issue를 닫고 follow-up을 별도 Issue로 옮기도록 하므로, 닫을지는 소유자가 정한다.
 - 대조가 끝날 때까지 배포 전 백업을 보존한다.
+
+## 14:10 KST — 변환 대조 PASS, Issue #85 종료 (개발 에이전트)
+
+- 소유자가 [Issue #85](https://github.com/kwh8121/openwebui-service/issues/85)를 14:09 KST에 닫았다. `v0.13.5-kwh.1` 배포는 완료됐고, 앞 섹션의 UNVERIFIED와 follow-up은 해소됐다.
+- [대조 결과 코멘트](https://github.com/kwh8121/openwebui-service/issues/85#issuecomment-8244936816)의 기록(개발 세션이 직접 관측한 값은 아님):
+  - revision `5e7a2c9d4b13`, SQLite integrity `ok`, `Running upgrade` 4건.
+  - 백업의 채팅 907개와 메시지 9,786개를 ID로 대조해 누락 0건. JSON으로 해석되지 않는 채팅 0개.
+  - 채팅 기록 변환은 14:00:09에 시작했고 마지막 진행 로그는 14:00:42였다(약 33초).
+- 다음 릴리스 참고: 이 규모에서는 `/health`까지 2분 21초라 기본값 300초로도 충분했다. 데이터가 늘거나 변환이 더 무거우면 다시 판단한다.
+- 배포 전 백업의 보존 조건(대조와 검수 완료)은 충족됐다. 삭제 여부와 시점은 소유자가 정한다.
+- 미확인: Linear KOR-71에 배포 Issue가 링크됐는지(이 세션은 Linear 미인증).
